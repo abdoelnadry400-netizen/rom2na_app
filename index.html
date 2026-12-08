@@ -98,8 +98,15 @@ var FEED = [], CUR = 'الكل';
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
   setTimeout(function(){t.classList.remove('on');},2000);}
 
-function send(p){var s=JSON.stringify(p);
-  if(tg&&tg.sendData){tg.sendData(s);toast('بيبعت للبوت ...');setTimeout(function(){tg.close();},350);}
+var BOT='rom2na_bot';
+function b64u(str){var b=unescape(encodeURIComponent(str)),r=btoa(b);return r.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function send(p){var u=null;
+  if(p.a==='dl')u='d_'+p.id;
+  else if(p.a==='cmd')u='c_'+p.v;
+  else if(p.a==='search'){var q=p.q;while(b64u(q).length>60&&q.length>1)q=q.slice(0,-1);u='s_'+b64u(q);}
+  if(!u)return;
+  var link='https://t.me/'+BOT+'?start='+u;
+  if(tg&&tg.openTelegramLink){toast('بيفتح البوت ...');tg.openTelegramLink(link);setTimeout(function(){tg.close();},400);}
   else{toast('افتحه من جوه تليجرام');}}
 
 function fmt(d){d=parseInt(d||0,10);if(!d||d<0)return'';var m=Math.floor(d/60),s=d%60;
