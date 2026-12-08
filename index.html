@@ -98,7 +98,7 @@ var FEED = [], CUR = 'الكل';
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
   setTimeout(function(){t.classList.remove('on');},2000);}
 
-var BOT='rom2na_bot';
+var BOT='music_rom2na_bot';
 function b64u(str){var b=unescape(encodeURIComponent(str)),r=btoa(b);return r.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function send(p){var u=null;
   if(p.a==='dl')u='d_'+p.id;
