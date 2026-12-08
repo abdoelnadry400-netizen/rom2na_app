@@ -122,7 +122,7 @@ function render(){
   FEED.forEach(function(s){ if(CUR==='الكل'||s.n===CUR){ list=list.concat(s.v);} });
   var q=(document.getElementById('q').value||'').trim();
   if(q){ list=list.filter(function(v){return (v.t+' '+(v.c||'')).indexOf(q)>=0;}); }
-  if(!list.length){ feed.innerHTML='<div class="empty">مفيش حاجة هنا</div>'; return; }
+  if(!list.length){ feed.innerHTML='<div class="empty">'+(q?'مفيش في القايمة، دوس Enter على الكيبورد وأبحثلك عنه في البوت':'مفيش حاجة هنا')+'</div>'; return; }
   list.slice(0,40).forEach(function(v){ feed.appendChild(card(v)); });
 }
 
@@ -141,6 +141,7 @@ document.getElementById('sbtn').addEventListener('click',function(){
   if(w.classList.contains('on'))document.getElementById('q').focus();
 });
 document.getElementById('q').addEventListener('input',render);
+document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter'){var q=(this.value||'').trim();if(q)send({a:'search',q:q});}});
 
 Array.prototype.forEach.call(document.querySelectorAll('.nv'),function(el){
   el.addEventListener('click',function(){
